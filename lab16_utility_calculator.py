@@ -2,91 +2,106 @@ import math
 
 history = []
 
-while True:
-    print("\n========================================")
-    print("       UTILITY CALCULATOR")
-    print("========================================")
+def addition(a, b):
+    return a + b
 
-    print("\nSelect an operation:")
-    print("1. Addition (+)")
-    print("2. Subtraction (-)")
-    print("3. Multiplication (*)")
-    print("4. Division (/)")
-    print("5. Modulus (%)")
-    print("6. Power (Exponentiation)")
-    print("7. Square Root")
-    print("8. View Calculation History")
-    print("9. Exit")
+def subtraction(a, b):
+    return a - b
 
-    choice = input("\nEnter your choice (1-9): ")
+def multiplication(a, b):
+    return a * b
 
-    if choice == "9":
-        print("Thank you for using the Utility Calculator!")
-        break
+def division(a, b):
+    if b == 0:
+        return "Division by zero not allowed"
+    return a / b
 
-    elif choice == "8":
-        print("\n--- Calculation History ---")
+def modulus(a, b):
+    if b == 0:
+        return "Modulus by zero not allowed"
+    return a % b
 
-        if len(history) == 0:
-            print("No calculations performed yet.")
-        else:
-            for record in history:
-                print(record)
+def power(a, b):
+    return a ** b
 
-    elif choice in ("1", "2", "3", "4", "5", "6", "7"):
-        try:
-            num1 = float(input("Enter first number: "))
+def square_root(a):
+    if a < 0:
+        return "Invalid input"
+    return math.sqrt(a)
 
-            if choice != "7":
-                num2 = float(input("Enter second number: "))
-
-            if choice == "1":
-                result = num1 + num2
-                operation = f"{num1} + {num2} = {result}"
-
-            elif choice == "2":
-                result = num1 - num2
-                operation = f"{num1} - {num2} = {result}"
-
-            elif choice == "3":
-                result = num1 * num2
-                operation = f"{num1} * {num2} = {result}"
-
-            elif choice == "4":
-                if num2 == 0:
-                    print("Error: Division by zero is not allowed.")
-                    continue
-
-                result = num1 / num2
-                operation = f"{num1} / {num2} = {result}"
-
-            elif choice == "5":
-                if num2 == 0:
-                    print("Error: Modulus by zero is not allowed.")
-                    continue
-
-                result = num1 % num2
-                operation = f"{num1} % {num2} = {result}"
-
-            elif choice == "6":
-                result = num1 ** num2
-                operation = f"{num1} ** {num2} = {result}"
-
-            elif choice == "7":
-                if num1 < 0:
-                    print("Error: Cannot calculate the real square root of a negative number.")
-                    continue
-
-                result = math.sqrt(num1)
-                operation = f"Square root of {num1} = {result}"
-
-            print("\nResult:", result)
-
-
-            history.append(operation)
-
-        except ValueError:
-            print("Error: Please enter valid numerical values.")
-
+def show_history():
+    if len(history) == 0:
+        print("No calculations performed yet")
     else:
-        print("Invalid choice! Please select from 1 to 9.")
+        for item in history:
+            print(item)
+
+def calculator():
+    while True:
+        print("\n1. Addition")
+        print("2. Subtraction")
+        print("3. Multiplication")
+        print("4. Division")
+        print("5. Modulus")
+        print("6. Power")
+        print("7. Square Root")
+        print("8. History")
+        print("9. Exit")
+
+        choice = input("Enter choice: ")
+
+        if choice == "9":
+            print("Thank you!")
+            break
+
+        elif choice == "8":
+            show_history()
+            continue
+
+        elif choice in ("1", "2", "3", "4", "5", "6", "7"):
+            try:
+                a = float(input("Enter first number: "))
+
+                if choice == "7":
+                    result = square_root(a)
+                    operation = f"sqrt({a}) = {result}"
+
+                else:
+                    b = float(input("Enter second number: "))
+
+                    if choice == "1":
+                        result = addition(a, b)
+                        operation = f"{a} + {b} = {result}"
+
+                    elif choice == "2":
+                        result = subtraction(a, b)
+                        operation = f"{a} - {b} = {result}"
+
+                    elif choice == "3":
+                        result = multiplication(a, b)
+                        operation = f"{a} * {b} = {result}"
+
+                    elif choice == "4":
+                        result = division(a, b)
+                        operation = f"{a} / {b} = {result}"
+
+                    elif choice == "5":
+                        result = modulus(a, b)
+                        operation = f"{a} % {b} = {result}"
+
+                    elif choice == "6":
+                        result = power(a, b)
+                        operation = f"{a} ** {b} = {result}"
+
+                print("Result:", result)
+
+                if isinstance(result, (int, float)):
+                    history.append(operation)
+
+            except ValueError:
+                print("Please enter valid numbers")
+
+        else:
+            print("Invalid choice")
+
+calculator()
